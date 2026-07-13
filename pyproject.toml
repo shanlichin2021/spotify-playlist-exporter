@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spotify-playlist-exporter"
+version = "0.1.0"
+description = "A personal Windows desktop app for exporting Spotify playlists to stable CSV files."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "shanlichin2021" }]
+dependencies = [
+    "requests>=2.32,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pyinstaller>=6.14,<7",
+    "pytest>=8.4,<9",
+]
+
+[project.gui-scripts]
+spotify-playlist-exporter = "spotify_playlist_exporter.app:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
